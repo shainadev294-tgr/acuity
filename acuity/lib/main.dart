@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import "Home.dart";
+import "Exercise.dart";
+import "CheckIn.dart";
+import "Order.dart";
 
 void main() {
   runApp(MyApp());
@@ -12,6 +16,13 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  int myIndex = 0;
+  List<Widget> widgetList = const [
+    Home(),
+    Exercise(),
+    CheckIn(),
+    Order(),
+  ];
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -21,20 +32,19 @@ class _MyAppState extends State<MyApp> {
             title: const Text("ACUITY LOGO HERE"),
           ),
           body: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                spacing: 300.0,
-                children: const [
-                  Text("PLANT ANIMATION"),
-                  Text("WORE GLASSES"),
-              ],
-            ),
+              child: widgetList[myIndex],
         ),
         bottomNavigationBar: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
           selectedItemColor: Colors.blue,
           unselectedItemColor: Colors.grey,
+          onTap: (index) {
+             setState(() {
+               
+              myIndex = index;
+             });
+          },
+          currentIndex: myIndex,
           items: const [
             BottomNavigationBarItem(
               icon: Icon(Icons.home),
