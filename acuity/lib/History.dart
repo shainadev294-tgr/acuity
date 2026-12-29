@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class Order extends StatelessWidget {
-  const Order({super.key});
+class History extends StatelessWidget {
+  const History({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: Text("ORDER SCREEN", style:TextStyle(fontSize: 40)),
+        child: Text("HISTORY SCREEN", style:TextStyle(fontSize: 40)),
       )
     );
   }

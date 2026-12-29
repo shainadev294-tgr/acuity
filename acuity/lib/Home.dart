@@ -10,10 +10,103 @@ class Home extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
-          spacing: 300.0,
-          children: const [
-            Text("PLANT ANIMATION"),
-            Text("WORE GLASSES"),
+          spacing: 100.0,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              spacing: 50.0,
+              children: [
+                Container(
+                  width: 70,
+                  height: 70,
+                  decoration: BoxDecoration(
+                    color: Colors.grey[300], 
+                    borderRadius: BorderRadius.circular(15),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.shade500,
+                        offset: Offset(5.0, 5.0),
+                        blurRadius: 6.0,
+                        spreadRadius: 1.0,
+                      ),
+                    ],
+                  ),
+                  alignment: Alignment.center,
+                  child: Text("Glasses"),
+                ),
+                Container(
+                  width: 70,
+                  height: 70,
+                  decoration: BoxDecoration(
+                    color: Colors.grey[300], 
+                    borderRadius: BorderRadius.circular(15),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.shade500,
+                        offset: Offset(5.0, 5.0),
+                        blurRadius: 6.0,
+                        spreadRadius: 1.0,
+                      ),
+                    ],
+                  ),
+                  alignment: Alignment.center,
+                  child: Text("Scan box"),
+                ),
+                Container(
+                  width: 70,
+                  height: 70,
+                  decoration: BoxDecoration(
+                    color: Colors.grey[300], 
+                    borderRadius: BorderRadius.circular(15),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.shade500,
+                        offset: Offset(5.0, 5.0),
+                        blurRadius: 6.0,
+                        spreadRadius: 1.0,
+                      ),
+                    ],
+                  ),
+                  alignment: Alignment.center,
+                  child: Text("Exercise"),
+                ),
+              ],
+              
+            ),
+            Container(
+              width: 200,
+              height: 200,
+              decoration: BoxDecoration(
+                color: Colors.blueGrey, 
+                borderRadius: BorderRadius.circular(15)
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                spacing: 40.0,
+                children: [
+                 Icon(
+                  Icons.eco,
+                  color: Colors.green,
+                  size: 100.0,
+                  ),
+                Text("__ min of daylight/lux"),
+                ],
+              ),
+              
+              
+            ),
+            Container(
+              width: 350,
+              height: 200,
+              decoration: BoxDecoration(
+                color: Colors.green, 
+                borderRadius: BorderRadius.circular(15)
+              ),
+              alignment: Alignment.center,
+              child: Text("SUMMARY", style: TextStyle(fontSize: 50, fontWeight: FontWeight(10), letterSpacing: 3.0, fontFamily: "Courier")),
+            ),
           ],
         ),
       )
