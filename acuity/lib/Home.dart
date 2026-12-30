@@ -1,5 +1,6 @@
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import "CameraScreen.dart";
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -66,7 +67,17 @@ class _HomeState extends State<Home> {
                     ],
                   ),
                   alignment: Alignment.center,
-                  child: Text("Scan box"),
+                  child: ElevatedButton.icon(
+                    onPressed: () async {
+                      final XFile? photo = await showCameraScreen(context);
+                      if (photo != null) {
+                        debugPrint("Saved photo at: ${photo.path}");
+                        //Pass photo.path to ocr logic/model next
+                      }
+                    },
+                    icon: const Icon(Icons.camera_alt_outlined),
+                    label: const Text("Scan new box"),
+                  ),
                 ),
                 Container(
                   width: 70,
