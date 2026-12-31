@@ -38,6 +38,7 @@ dependencies:
   camera: ^0.12.2
   gal: ^3.0.2
   screen_brightness: ^2.1.12
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:
