@@ -1,6 +1,7 @@
-import 'package:camera/camera.dart';
-import 'package:flutter/material.dart';
+import "package:camera/camera.dart";
+import "package:flutter/material.dart";
 import "CameraScreen.dart";
+import "LightTracker.dart";
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -61,7 +62,7 @@ class _HomeState extends State<Home> {
               width: 200,
               height: 200,
               decoration: BoxDecoration(
-                color: Colors.blueGrey,
+                color: Color(0xFFF6F5F0),
                 borderRadius: BorderRadius.circular(15),
               ),
               child: Column(
@@ -83,15 +84,83 @@ class _HomeState extends State<Home> {
                 borderRadius: BorderRadius.circular(15),
               ),
               alignment: Alignment.center,
-              child: Text(
-                "SUMMARY",
-                style: TextStyle(
-                  fontSize: 50,
-                  fontWeight: FontWeight(10),
-                  letterSpacing: 3.0,
-                  fontFamily: "Courier",
-                ),
-              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                spacing: 15,
+                children: [
+                  Container(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      spacing: 15,
+                      children: [
+                        Container(
+                          width: 150,
+                          height: 70,
+                          decoration: BoxDecoration(
+                            color: Colors.grey[300],
+                            borderRadius: BorderRadius.circular(5),
+                            ),
+                          child: Text("LIGHT QUALITY"),
+                        ),
+                        Container(
+                            child: Row(
+                              spacing: 15,
+                              children: [
+                                Container(
+                                  child: Column(
+                                    spacing: 15,
+                                    children: [
+                                      Container(
+                                        width: 70,
+                                        height: 30,
+                                        decoration: BoxDecoration(
+                                          color: Colors.grey[300],
+                                          borderRadius: BorderRadius.circular(5),
+                                          ),
+                                        child: Text("LEFT"),
+                                      ),
+                                      Container(
+                                        width: 70,
+                                        height: 30,
+                                        decoration: BoxDecoration(
+                                          color: Colors.grey[300],
+                                          borderRadius: BorderRadius.circular(5),
+                                          ),
+                                        child: Text("RIGHT"),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Container(
+                                  width: 75,
+                                  height: 75,
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey[300],
+                                    shape: BoxShape.circle,
+                                    ),
+                                  child: LightTracker(),
+                                ),
+                              ],
+                            ),
+                        ),
+                      ],
+                    ),
+
+                  ),
+                  Container(
+                    width: 150,
+                    height: 180,
+                    decoration: BoxDecoration(
+                      color: Colors.grey[300],
+                      borderRadius: BorderRadius.circular(10),
+                      ),
+                    child: Text("CLINIC CARD"),
+                    
+                  ),
+                ],
+              )
             ),
           ],
         ),
