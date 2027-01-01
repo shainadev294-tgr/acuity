@@ -12,7 +12,6 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -143,30 +142,7 @@ class _HomeState extends State<Home> {
                       thickness: 1,
                       color: Colors.white.withValues(alpha: 0.3),
                     ),
-
-                    ClinicCard(                                  // Placeholder values and function
-                      clinicName: "Clearview Eye Clinic", 
-                      doctorAndAddress: "Dr. Maya Ellison · 24 Birch St", 
-                      phone: "(555) 014-2290", 
-                      nextExamDue: "18 Sep 2024", 
-                      onBookTap: () {
-                        debugPrint("Book tapped");
-                      }, 
-                      onReorderTap: () {
-                        debugPrint("Reorder tapped");
-                      },
-                      expandedContent: const Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Latest Prescription",
-                            style: TextStyle(fontWeight: FontWeight.w700),
-                          ),
-                          SizedBox(height: 6),
-                          Text("OD (Right): -2.00  |  OS (Left): -1.75"),
-                        ],
-                      ),
-                    ),
+                    const ClinicCard(),
                   ],
                 )
               ),
