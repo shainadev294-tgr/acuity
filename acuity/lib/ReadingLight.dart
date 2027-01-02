@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 import "package:screen_brightness/screen_brightness.dart";
+import "package:torch_light/torch_light.dart";
 
 Future<void> showReadingLight(BuildContext context) {
   HapticFeedback.lightImpact();
@@ -39,6 +40,7 @@ class ReadingLight extends StatefulWidget {
 
 class _ReadingLightState extends State<ReadingLight> {
   bool _lightOn = false;
+  bool _flashOn = false;
 
   Future<void> _toggleReadingLight() async {
     try {
@@ -53,17 +55,39 @@ class _ReadingLightState extends State<ReadingLight> {
     }
   }
 
+  Future<void> _toggleFlashlight() async{
+    try {
+      final isAvailable = await TorchLight.isTorchAvailable();
+      if (!isAvailable) {
+        debugPrint("No flashlight available on this device.");
+        return;
+      }
+      if (_flashOn) {
+        await TorchLight.disableTorch();
+      } else {
+        await TorchLight.enableTorch();
+      }
+      if (mounted) setState(() => _flashOn = !_flashOn);
+  } catch(e) {
+    debugPrint("Could not toggle device flashlight: $e");
+    }
+  }
+
   @override
   void dispose() {
     if (_lightOn) {
       ScreenBrightness.instance.resetApplicationScreenBrightness().catchError((e) => debugPrint("COuld not reset brightness: $e"));
+    }
+
+    if (_flashOn) {
+      TorchLight.disableTorch().catchError((e) => debugPrint("COuld not turn off flashlight: $e"));
     }
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final bgColor = _lightOn ? const Color(0xFFFFFDF7) : const Color(0xFFF6F5F0);
+    final bgColor = _lightOn || _flashOn ? const Color(0xFFFFFDF7) : const Color(0xFFF6F5F0);
 
     return Align(
       alignment: Alignment.topCenter,
@@ -116,6 +140,18 @@ class _ReadingLightState extends State<ReadingLight> {
                       _lightOn ? "Turn off screen light" : "Use screen as light", 
                     ),
                   ),
+
+                  const SizedBox(height: 8),
+                  FilledButton.icon(
+                    onPressed: _toggleFlashlight, //turn on flashlight
+                    icon: Icon(
+                      _flashOn ? Icons.flashlight_off : Icons.flashlight_on,
+                    ), 
+                    label: Text(
+                      _flashOn ? "Turn off flashlight" : "Use device flashlight", 
+                    ),
+                  ),
+
                   const SizedBox(height: 20),
                   //Pull pill handle
                   Container(
